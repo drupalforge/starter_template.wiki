@@ -1,3 +1,9 @@
+<a href="https://www.drupalforge.org/">
+  <img src="https://raw.githubusercontent.com/drupalforge/.github/main/assets/brand/logo/drupalforge-horizontal.svg" alt="Drupal Forge" height="100px" />
+</a>
+<br />
+<br />
+
 # Build a site template
 
 Use the [starter template](https://github.com/drupalforge/starter_template) to
@@ -33,6 +39,22 @@ or paste its checklist body into a new issue.
    - To skip Composer project creation, add your own `composer.json` to the
      repository root.
 3. Customize the example README to describe your template and how to launch it.
+   Alternatively, use the Composer project's README and/or LICENSE when the
+   starter creates `composer.json`:
+   - In `.devpanel/composer_setup.sh`, remove the `rm -f` line to copy both, or
+     remove only `${PROJECT#*/}/README*` or `${PROJECT#*/}/LICENSE*` from the
+     line to copy one. The following `cp` command copies the files if the
+     Composer project provides them.
+   - Add `/README*` and/or `/LICENSE*` to the root `.gitignore` for the files
+     you want to copy. These patterns do not ignore files already tracked by
+     Git. If both starter files are tracked, stop tracking them with
+     `git rm --cached -- README.md LICENSE.md`; omit any file you will
+     continue to maintain. Commit the removal and the script and `.gitignore`
+     changes. `--cached` leaves local files in place, where setup may
+     overwrite them.
+   - The copied files will be in the app, not the GitHub repository. Check that
+     the Composer project's README and license are appropriate for your
+     template.
 4. Run the app and confirm that it installs:
    - [DevPanel](https://www.devpanel.com): deployment files are in `.devpanel`.
      You can also copy that directory into an existing repository.
