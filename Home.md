@@ -61,6 +61,20 @@ or paste its checklist body into a new issue.
    - Any tool supporting [dev containers](https://containers.dev/supporting).
    - [DDEV](https://ddev.com).
 
+### Dev container initialization
+
+On the first VS Code attachment, press Enter to skip customization or choose
+to set script debugging and the Composer project. Skipping uses the
+`DEBUG_SCRIPT` and `PROJECT` environment variables, defaulting to debugging
+off and `drupal/recommended-project`. The project is used only when
+`composer.json` does not already exist. Each prompt times out after 10 seconds;
+the default is used when no input is received.
+
+Initialization runs once per container after a successful setup; rebuilding
+the container prompts again. If setup fails or input is cancelled, reattach to
+retry. Initialization requires an interactive terminal and a tool that runs
+the post-attach command.
+
 ## Publish a quick start image (optional)
 
 A pre-deployed Docker image reduces the time needed to launch a site.
