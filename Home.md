@@ -93,11 +93,11 @@ Choose an approach to create or prepare the template repository.
 
 ### Export a site from DevPanel
 
-1. Open the running application in the
+1. Open a running application in the
    [DevPanel console](https://console.devpanel.com/) and select **Export Site**,
    then **Export To Template**.
 
-   > **TODO:** Add a screenshot of the **Export To Template** screen.
+   ![Screen shot of DevPanel site export](https://github.com/user-attachments/assets/06ce96c4-6a8f-4586-8c67-daf633c2f175)
 
 2. Enter the template name, repository name, and GitLab email. Set the other
    options as needed, then select **Create**.
