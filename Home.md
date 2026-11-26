@@ -9,14 +9,16 @@
 Create a Drupal Forge site template in one of three ways:
 
 - **Separate launch wrapper:** Create a repository from the
-  [starter template](https://github.com/drupalforge/starter_template) that
-  initializes an app from a separate project. The wrapper and the project's
-  source repository are maintained separately.
+  [starter template](https://github.com/new?template_name=starter_template&template_owner=drupalforge)
+  that initializes an app from a separate project. The wrapper and the
+  project's source repository are maintained separately.
 - **Built-in deployment support:** Keep the application code and `.devpanel`
   files in the same repository. You can copy and adapt the starter's
-  `.devpanel` files to an existing repository.
-- **Export a site:** Use DevPanel to export a running site to a template.
-  DevPanel creates a repository for the exported template.
+  [`.devpanel`](https://github.com/drupalforge/starter_template/tree/main/.devpanel)
+  files to an existing repository.
+- **Export a site:** Use [DevPanel](https://console.devpanel.com/) to export a
+  running site to a template. DevPanel creates a repository for the exported
+  template.
 
 All three approaches use the testing and publishing steps below.
 
