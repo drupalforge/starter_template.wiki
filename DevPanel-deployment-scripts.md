@@ -1,9 +1,9 @@
 The starter's `.devpanel` directory contains deployment and initialization
-files. To build DevPanel launch support into a codebase, copy the directory
-from the [starter template](https://github.com/drupalforge/starter_template/tree/main/.devpanel)
-into the root of the code repository if it is not already present, and adapt
-it there. Review any existing deployment files before copying so you do not
-overwrite project-specific changes.
+files. To add DevPanel launch support to a codebase, copy the directory from
+the [starter template](https://github.com/drupalforge/starter_template/tree/main/.devpanel)
+into the root of the code repository and adapt it there. Review any existing
+deployment files before copying so you do not overwrite project-specific
+changes.
 
 The authoritative documentation for these files is the `.devpanel/README.md`
 in your template repository. Consult and update it as you adapt the scripts.

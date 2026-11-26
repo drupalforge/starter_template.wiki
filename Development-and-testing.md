@@ -12,7 +12,8 @@ The starter performs a clean Drupal install with the admin password `admin`.
 ## Local or Codespaces dev container
 
 The starter includes dev container configurations using DevPanel PHP base
-images and a MySQL container.
+images and a MySQL container. Set `DP_APP_ID` for your template in
+`.devcontainer/base/docker-compose.app.yml` before starting the container.
 
 1. For local development, install Docker, VS Code, and the
    [Dev Containers extension](https://code.visualstudio.com/docs/devcontainers/containers).
