@@ -1,13 +1,13 @@
 # Development and testing
 
-Run your template from source and verify the installation before publishing
-it. Choose one of the source-based environments below; if you publish a quick
-start image, test that separately too. The starter's examples assume a
-Composer project with a `web` document root; adjust the configuration and
-initialization scripts for a different project. A codebase with only the
-starter's `.devpanel` directory does not automatically include the starter's
-`.devcontainer` or `.ddev` configuration; add and adapt those files if you
-want to use the corresponding examples.
+Develop and test your template in one of the environments below. See
+[Testing a quick start image](Testing-a-quick-start-image) if you have a quick
+start image. The starter's examples assume a Composer project with a `web`
+document root; adjust the configuration and initialization scripts for a
+different project. A codebase with only the starter's `.devpanel` directory
+does not automatically include the starter's `.devcontainer` or `.ddev`
+configuration; add and adapt those files if you want to use the corresponding
+examples.
 
 The starter performs a clean Drupal install with the admin password `admin`.
 
@@ -81,13 +81,6 @@ these requirements.
 
 This source-based test does not replace setting up the published DevPanel
 template or testing a launch from the Drupal Forge template page.
-
-## Test a quick start image
-
-If you publish a quick start image, test it separately from the source-based
-environments above. See
-[Testing a quick start image](Testing-a-quick-start-image) for a dev container
-configuration and instructions.
 
 ## Verify changes
 
