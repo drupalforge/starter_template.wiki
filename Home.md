@@ -6,14 +6,23 @@
 
 # Build a site template
 
-Use the [starter template](https://github.com/drupalforge/starter_template) to
-create a Drupal Forge app from a Composer project. If you are turning an
-existing Drupal Forge app into a template, you do not need the starter
-repository.
+Create a Drupal Forge site template in one of three ways:
+
+- **Separate launch wrapper:** Create a repository from the
+  [starter template](https://github.com/drupalforge/starter_template) that
+  initializes an app from a separate project. The wrapper and the project's
+  source repository are maintained separately.
+- **Built-in deployment support:** Keep the application code and `.devpanel`
+  files in the same repository. You can copy and adapt the starter's
+  `.devpanel` files to an existing repository.
+- **Export a site:** Use DevPanel to export a running site to a template.
+  DevPanel creates a repository for the exported template.
+
+All three approaches use the testing and publishing steps below.
 
 ## Track your progress
 
-Create a setup issue in your template repository using the
+Once you have a GitHub template repository, create a setup issue using the
 [Drupal Forge template setup checklist](https://github.com/drupalforge/.github/blob/main/.github/ISSUE_TEMPLATE/drupal-forge-setup.md).
 GitHub saves checkbox changes in the issue for users with editing permission.
 
@@ -25,19 +34,30 @@ from **Issues > New issue**.
 For repositories outside the organization, or those with their own issue
 templates, copy the checklist file to
 `.github/ISSUE_TEMPLATE/drupal-forge-setup.md` in your repository and commit it,
-or paste its checklist body into a new issue.
+or paste its checklist body into a new issue. If the repository is hosted
+elsewhere, use the checklist in your issue tracker or another place where you
+can track the work.
 
 ## Prepare the repository
 
+Choose an approach to create or prepare the template repository.
+
+### Create a separate launch wrapper
+
 1. Create a repository from the starter template.
-2. Choose the Composer project. The starter performs a clean Drupal install
-   with a default admin password of `admin`.
+2. Choose how the wrapper retrieves and prepares the project. As supplied, the
+   starter creates a Composer project and performs a clean Drupal install with
+   a default admin password of `admin`.
    - `PROJECT` defaults to
      [drupal/recommended-project](https://www.drupal.org/docs/develop/using-composer/starting-a-site-using-drupal-composer-project-templates#s-drupalrecommended-project).
    - Set a different default in `.devpanel/composer_setup.sh`, or provide
      `PROJECT` as an environment variable.
    - To skip Composer project creation, add your own `composer.json` to the
      repository root.
+   - To retrieve code another way, adapt `.devpanel/init.sh` and its supporting
+     scripts. For example, a wrapper could clone a Git repository and link its
+     code into the web root; adjust initialization and deployment settings for
+     that project's layout.
 3. Customize the example README to describe your template and how to launch it.
    Alternatively, use the Composer project's README and/or LICENSE when the
    starter creates `composer.json`:
@@ -45,35 +65,49 @@ or paste its checklist body into a new issue.
      remove only `${PROJECT#*/}/README*` or `${PROJECT#*/}/LICENSE*` from the
      line to copy one. The following `cp` command copies the files if the
      Composer project provides them.
-   - Add `/README*` and/or `/LICENSE*` to the root `.gitignore` for the files
-     you want to copy. These patterns do not ignore files already tracked by
-     Git. If both starter files are tracked, stop tracking them with
-     `git rm --cached -- README.md LICENSE.md`; omit any file you will
-     continue to maintain. Commit the removal and the script and `.gitignore`
-     changes. `--cached` leaves local files in place, where setup may
-     overwrite them.
+   - Remove the starter files you want to replace with
+     `git rm README.md LICENSE.md`; omit any file you will continue to
+     maintain.
+   - The root `.gitignore` ignores root files by default but explicitly includes
+     `README.md` and `LICENSE.md`. Remove `!/README.md` and/or `!/LICENSE.md`
+     for the files you want to copy. Commit the removal and the script and
+     `.gitignore` changes.
    - The copied files will be in the app, not the GitHub repository. Check that
      the Composer project's README and license are appropriate for your
      template.
-4. Run the app and confirm that it installs:
-   - [DevPanel](https://www.devpanel.com): deployment files are in `.devpanel`.
-     You can also copy that directory into an existing repository.
-   - Any tool supporting [dev containers](https://containers.dev/supporting).
-   - [DDEV](https://ddev.com).
+4. Review the [DevPanel deployment scripts](DevPanel-deployment-scripts) and
+   adapt them to your template.
 
-### Dev container initialization
+### Keep code and deployment support together
 
-On the first VS Code attachment, press Enter to skip customization or choose
-to set script debugging and the Composer project. Skipping uses the
-`DEBUG_SCRIPT` and `PROJECT` environment variables, defaulting to debugging
-off and `drupal/recommended-project`. The project is used only when
-`composer.json` does not already exist. Each prompt times out after 10 seconds;
-the default is used when no input is received.
+1. Create or use a repository for both the application code and the template
+   configuration.
+2. Add the starter's `.devpanel` directory if it is not already present, and
+   adapt it to the project. See
+   [DevPanel deployment scripts](DevPanel-deployment-scripts) for what to
+   review, including Composer and Drupal settings.
+3. Commit the deployment files alongside the code and document how to launch
+   the template in the repository's README.
 
-Initialization runs once per container after a successful setup; rebuilding
-the container prompts again. If setup fails or input is cancelled, reattach to
-retry. Initialization requires an interactive terminal and a tool that runs
-the post-attach command.
+### Export a site from DevPanel
+
+1. Open the running application in the
+   [DevPanel console](https://console.devpanel.com/) and select **Export Site**,
+   then **Export To Template**.
+
+   > **TODO:** Add a screenshot of the **Export To Template** screen.
+
+2. Enter the template name, repository name, and GitLab email. Set the other
+   options as needed, then select **Create**.
+3. Review the generated template and repository, including their contents and
+   deployment configuration, before sharing them.
+
+## Test the template
+
+Before publishing, verify that the template installs cleanly and works as
+intended. Repeat these checks as you make changes. See
+[Development and testing](Development-and-testing) for environment options and
+instructions.
 
 ## Publish a quick start image (optional)
 
@@ -95,38 +129,42 @@ A pre-deployed Docker image reduces the time needed to launch a site.
    Forge organization are in its
    [Docker Hub account](https://hub.docker.com/u/drupalforge).
 
-For example:
+   For example:
 
-```yaml
-name: Docker build and push template
-on:
-  push:
-    branches:
-      - main
-      - test/*
-  workflow_dispatch:
-jobs:
-  build-application:
-    uses: drupalforge/docker_publish_action/.github/workflows/docker-publish.yml@main
-    with:
-      dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
-    secrets:
-      dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
-      init_env: |
-        {
-          "DP_AI_VIRTUAL_KEY": ${{ toJSON(secrets.DP_AI_VIRTUAL_KEY) }},
-          "COMPOSER_AUTH": ${{ toJSON(secrets.COMPOSER_AUTH) }}
-        }
-```
+   ```yaml
+   name: Docker build and push template
+   on:
+     push:
+       branches:
+         - main
+         - test/*
+     workflow_dispatch:
+   jobs:
+     build-application:
+       uses: drupalforge/docker_publish_action/.github/workflows/docker-publish.yml@main
+       with:
+         dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
+       secrets:
+         dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
+         init_env: |
+           {
+             "DP_AI_VIRTUAL_KEY": ${{ toJSON(secrets.DP_AI_VIRTUAL_KEY) }},
+             "COMPOSER_AUTH": ${{ toJSON(secrets.COMPOSER_AUTH) }}
+           }
+   ```
+4. [Test the quick start image](Testing-a-quick-start-image) before publishing
+   the template.
 
 ## Set up the template in DevPanel
 
 > **TODO:** Add the detailed DevPanel template setup steps here.
 
-This is required even if you have already tested the app locally.
+This is required even if you have already tested the app locally. If you
+exported the site to a DevPanel template, verify that template instead of
+creating another one.
 
 1. Sign in to the [DevPanel console](https://console.devpanel.com/).
-2. Set up the template in DevPanel.
+2. Set up the template in DevPanel, or review the template created by export.
 3. Verify that the template is ready to launch an app.
 
 ## Create the Drupal Forge template page
@@ -142,5 +180,6 @@ This is required even if you have already tested the app locally.
 ## Get help
 
 Ask in [#drupalforge](https://drupal.slack.com/archives/C077WUMH7P1) on Drupal
-Slack. See the [organization profile](https://github.com/drupalforge/.github/blob/main/profile/README.md)
+Slack. See the
+[organization profile](https://github.com/drupalforge/.github/blob/main/profile/README.md)
 for vendor and contribution information.
