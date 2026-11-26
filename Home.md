@@ -4,7 +4,7 @@
 <br />
 <br />
 
-# Build a site template
+## Create a site template
 
 Create a Drupal Forge site template in one of three ways:
 

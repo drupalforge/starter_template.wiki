@@ -1,5 +1,3 @@
-# Development and testing
-
 Develop and test your template in one of the environments below. See
 [Testing a quick start image](Testing-a-quick-start-image) if you have a quick
 start image. The starter's examples assume a Composer project with a `web`

@@ -1,5 +1,3 @@
-# DevPanel deployment scripts
-
 The starter's `.devpanel` directory contains deployment and initialization
 files. To build DevPanel launch support into a codebase, copy the directory
 from the [starter template](https://github.com/drupalforge/starter_template/tree/main/.devpanel)

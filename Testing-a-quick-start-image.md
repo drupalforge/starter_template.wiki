@@ -1,5 +1,3 @@
-# Testing a quick start image
-
 Test a published quick start image in a local or Codespaces dev container
 before publishing the template. This example adapts the starter's default
 `.devcontainer` configuration. It uses the image for both the app and an
