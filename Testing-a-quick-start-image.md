@@ -43,9 +43,8 @@ services:
 
 Other dev container configurations can opt in by extending
 `init-source-code`, setting the same image on both services, and declaring the
-app's dependencies in their own Compose files. The base initialization service
-depends on a healthy `db`; configurations that do not extend it continue to run
-without the initialization service.
+app's dependencies in their own Compose files. Configurations that do not
+extend the base initialization service continue to run without it.
 
 Remove `postAttachCommand` from `.devcontainer/devcontainer.json`: the image
 already contains the installed site, so the starter's source initialization
